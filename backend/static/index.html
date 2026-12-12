@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume JD Tailor Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">AI AGENT · 7-STEP PIPELINE · CRITIC LOOP</div>
+    <h1>Resume <span>JD Tailor</span> Agent</h1>
+    <p>Paste your resume and a job description. The AI agent analyses, rewrites,<br>
+       critiques, and improves your application — honestly, without faking experience.</p>
+  </header>
+
+  <main class="container">
+    <section class="input-grid">
+      
+
+<div class="panel resume-panel">
+  <strong>📄 Your Resume</strong>
+
+  <div class="resume-toggle">
+    <label>
+      <input type="radio" name="resumeMode" value="text" checked>
+      ✍️ Paste Text
+    </label>
+
+    <label>
+      <input type="radio" name="resumeMode" value="upload">
+      📎 Upload File
+    </label>
+  </div>
+
+  <div id="resumeTextOption">
+    <textarea id="resume" placeholder="Paste your full resume text here..."></textarea>
+  </div>
+
+  
+<div id="resumeUploadOption" class="hidden">
+
+  <input
+    type="file"
+    id="resumeFile"
+    accept=".pdf,.docx"
+    hidden
+  >
+
+  <label for="resumeFile" class="upload-dropzone">
+
+    <span class="upload-icon">⇧</span>
+
+    <strong>Choose your resume</strong>
+
+    <span class="upload-description">
+      PDF or DOCX · Select a file from your computer
+    </span>
+
+    <span class="upload-badge">
+      PDF / DOCX supported
+    </span>
+
+  </label>
+
+  <div id="selectedFileInfo" class="selected-file hidden">
+
+  <div class="selected-file-details">
+    <span class="selected-file-icon">📄</span>
+    <div>
+  <span id="fileName">No file selected.</span>
+  <div class="muted">Selected resume</div>
+</div>
+  </div>
+
+  <button
+    type="button"
+    id="removeResumeFile"
+    class="remove-file-button"
+    title="Remove selected file"
+  >
+    ✕
+  </button>
+
+</div>
+
+</div>
+
+</div>
+
+
+      <label class="panel">
+        <strong>▤ Job Description</strong>
+        <textarea id="jobDescription" placeholder="Paste the full job description here..."></textarea>
+      </label>
+    </section>
+
+    <section class="panel role-panel">
+      <label for="targetRole"><strong>🎯 Target Role</strong> <span class="muted">(optional)</span></label>
+      <input id="targetRole" type="text" placeholder="e.g., Junior Data Analyst, Agentic AI Developer">
+    </section>
+
+    <button id="runButton" class="run-button">🚀 Run Agent Pipeline</button>
+    <p id="errorMessage" class="error hidden"></p>
+
+    <section id="progressPanel" class="panel hidden">
+      <div class="section-heading"><h2>Pipeline Progress</h2><span id="progressText">0%</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div id="stageList" class="stage-list"></div>
+      <p id="currentMessage" class="muted center">Waiting to start...</p>
+    </section>
+
+    <div id="results" class="results hidden">
+      <section id="jdCard" class="panel"></section>
+      <section id="matchCard" class="panel"></section>
+      <section id="bulletsCard" class="panel"></section>
+      <section id="coverCard" class="panel"></section>
+      <section id="criticCard" class="panel"></section>
+      <section id="interviewCard" class="panel"></section>
+      <p class="disclaimer">⚠️ <span id="disclaimerText"></span></p>
+    </div>
+  </main>
+
+  <footer>Resume JD Tailor Agent · Built with FastAPI + Ollama · Runs locally on your machine</footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>

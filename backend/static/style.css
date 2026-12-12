@@ -1,0 +1,283 @@
+:root {
+  --purple: #6255ee;
+  --violet: #9254e9;
+  --ink: #202235;
+  --muted: #73778a;
+  --line: #e8e8ef;
+  --surface: #ffffff;
+  --background: #f7f7fb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--background); color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.hero {
+  min-height: 220px; padding: 28px 20px 68px; text-align: center; color: white;
+  background: linear-gradient(115deg, #5b51e9, #a454e9);
+}
+.eyebrow {
+  display: inline-block; padding: 6px 12px; border-radius: 30px;
+  background: #ffffff22; font-size: 10px; letter-spacing: 1.5px; font-weight: 700;
+}
+.hero h1 { margin: 15px 0 8px; font-size: clamp(30px, 5vw, 42px); }
+.hero h1 span { color: #ffd56c; }
+.hero p { margin: 0; line-height: 1.6; color: #f0edff; font-size: 14px; }
+.container { max-width: 1120px; width: calc(100% - 32px); margin: -28px auto 50px; position: relative; }
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; box-shadow: 0 4px 15px #25234a0a; margin-bottom: 16px;
+}
+.input-grid .panel { min-width: 0; }
+textarea {
+  display: block; width: 100%; min-height: 225px; resize: vertical; margin-top: 12px;
+  padding: 14px; border: 1px solid #e3e3ea; border-radius: 8px; background: #fafafd;
+  font: inherit; font-size: 13px; line-height: 1.55; outline: none;
+}
+textarea:focus, input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #6255ee18; }
+.role-panel { display: flex; flex-direction: column; gap: 10px; }
+input {
+  width: 100%; border: 1px solid #e3e3ea; background: #fafafd; border-radius: 8px;
+  padding: 13px; font: inherit; outline: none;
+}
+.muted { color: var(--muted); font-size: 13px; }
+.run-button {
+  width: 100%; border: 0; border-radius: 9px; padding: 16px; color: white;
+  font-size: 15px; font-weight: 750; cursor: pointer;
+  background: linear-gradient(100deg, var(--purple), var(--violet));
+  box-shadow: 0 5px 14px #6654ed40;
+}
+.run-button:disabled { opacity: .65; cursor: wait; }
+.hidden { display: none !important; }
+.error { color: #b42318; background: #fff0ef; padding: 12px; border-radius: 8px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; }
+h2 { font-size: 17px; margin: 0 0 14px; }
+.progress-track { height: 7px; background: #e6e6ec; border-radius: 20px; overflow: hidden; }
+#progressBar { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--violet)); transition: width .3s; }
+.stage-list { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin: 20px 0; }
+.stage {
+  text-align: center; padding: 10px 4px; border-radius: 8px; color: #8a8da0;
+  font-size: 11px; background: #fafafd; border: 1px solid transparent;
+}
+.stage.active { color: #5e50df; background: #f0efff; border-color: #d9d5ff; }
+.stage.done { color: #16834a; background: #effaf3; }
+.stage .symbol { display: block; font-size: 19px; margin-bottom: 5px; }
+.center { text-align: center; }
+.results { margin-top: 22px; }
+.card-title { font-size: 18px; margin: 0 0 15px; }
+.score-wrap { text-align: center; padding: 12px; }
+.score { font-size: 42px; font-weight: 800; color: var(--purple); }
+.score small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.skill-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.skill-columns h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.chip {
+  display: inline-block; margin: 3px; padding: 6px 9px; border-radius: 30px;
+  background: #eef0ff; color: #4941a8; font-size: 12px;
+}
+.chip.green { background: #e4f8ec; color: #176b3d; }
+.chip.red { background: #ffeded; color: #a62c36; }
+.item { border-left: 3px solid var(--purple); background: #fafafd; padding: 12px 14px; margin: 10px 0; border-radius: 5px; }
+.item p { line-height: 1.55; font-size: 13px; margin: 6px 0; }
+.item .label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+pre, .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; font: inherit; font-size: 13px; background: #f3fcf7; padding: 18px; border-radius: 8px; }
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+button.copy {
+  border: 1px solid var(--line); background: white; border-radius: 7px;
+  padding: 7px 10px; cursor: pointer; font-size: 12px;
+}
+.disclaimer { color: #777; font-size: 12px; line-height: 1.5; }
+footer { text-align: center; color: #999; padding: 20px; font-size: 11px; }
+@media (max-width: 760px) {
+  .input-grid, .two-columns { grid-template-columns: 1fr; }
+  .stage-list { grid-template-columns: repeat(4, 1fr); }
+  .skill-columns { grid-template-columns: 1fr; }
+  .hero p br { display: none; }
+}
+
+
+/* Resume input mode toggle */
+.resume-toggle {
+  display: flex;
+  width: 100%;
+  padding: 5px;
+  margin: 18px 0;
+  background: #f0eef7;
+  border-radius: 12px;
+  gap: 5px;
+  box-sizing: border-box;
+}
+
+.resume-toggle label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.resume-toggle input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.resume-toggle label:has(input:checked) {
+  background: white;
+  color: #7045d6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+.resume-toggle label:hover {
+  color: #7045d6;
+}
+
+
+/* Resume upload dropzone */
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 190px;
+  margin-top: 12px;
+  padding: 24px 16px;
+  border: 1.5px dashed #aaa;
+  border-radius: 16px;
+  background: #fff;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.upload-dropzone:hover {
+  background: #faf9ff;
+  border-color: #7045d6;
+}
+
+.upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: 36px;
+  color: #666;
+}
+
+.upload-dropzone strong {
+  font-size: 19px;
+  color: #222;
+}
+
+.upload-description {
+  font-size: 14px;
+  color: #777;
+}
+
+.upload-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #dff5e8;
+  color: #16834a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#fileName {
+  text-align: center;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+
+/* Selected resume file card */
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #e2e2e8;
+  border-radius: 14px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.selected-file-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.selected-file-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+#fileName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #292936;
+  overflow-wrap: anywhere;
+}
+
+.remove-file-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  border: 2px solid #e45b65;
+  border-radius: 50%;
+  background: white;
+  color: #e45b65;
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remove-file-button:hover {
+  background: #fff0f0;
+  transform: scale(1.05);
+}
+
+.selected-file.hidden {
+  display: none;
+}
+
+
+/* Align Resume and Job Description panels */
+.input-grid {
+  align-items: stretch;
+}
+
+.input-grid > .panel:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  height: 96%;
+  box-sizing: border-box;
+}
+
+.input-grid > .panel:nth-child(2) textarea {
+  flex: 1;
+  min-height: 320px;
+  height: 320px;
+  box-sizing: border-box;
+  resize: vertical;
+}
